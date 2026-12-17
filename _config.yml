@@ -86,6 +86,11 @@ footer:
 #      icon: "fab fa-fw fa-instagram"
 #      url: "https://instagram.com/"
 
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
 defaults:
   # _posts
   - scope:
