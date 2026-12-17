@@ -33,7 +33,6 @@ timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 include:
   - _pages
-  - _projects
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
@@ -112,8 +111,8 @@ defaults:
       author_profile: true
   # _projects
   - scope:
-      path: "_projects"
-      type: pages
+      path: ""
+      type: projects
     values:
       layout: single
       author_profile: true
