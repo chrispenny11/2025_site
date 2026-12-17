@@ -2,6 +2,7 @@
 title: "Photo Gallery"
 excerpt: "Foo Bar design system including logo mark, website design, and branding applications."
 permalink: /photography/
+author_profile: false
 header:
   image: /images/IMG_6486.jpg
   teaser: /images/IMG_6486.jpg
