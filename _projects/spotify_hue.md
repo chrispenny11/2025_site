@@ -1,5 +1,6 @@
 ---
 title: "PROJECT: Spotify and Hue Lights"
+order: 4
 header:
   teaser: /images/IMG_6501.jpg
   overlay_image: /images/IMG_6501.jpg

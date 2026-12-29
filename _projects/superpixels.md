@@ -1,5 +1,6 @@
 ---
 title: "TUTORIAL: Super-Pixels (Numpy implementation)"
+order: 5
 header:
   teaser: /images/IMG_6501.jpg
   overlay_image: /images/IMG_6501.jpg

@@ -1,5 +1,6 @@
 ---
 title: "TUTORIAL: DINOsaurs"
+order: 2
 header:
   teaser: /images/IMG_6501.jpg
   overlay_image: /images/IMG_6501.jpg
