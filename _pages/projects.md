@@ -8,40 +8,69 @@ classes: wide
 
 A collection of personal software, hardware, and engineering projects.
 
-{% assign projects_list = site.projects %}
-{% assign sorted_projects = projects_list | sort: "order" %}
+{% assign sorted_projects = site.projects | sort: "order" %}
 
 <div class="projects-grid-container">
-  {% if sorted_projects.size > 0 %}
-    {% for project in sorted_projects %}
-      {% include archive-single.html type="grid" post=project %}
-    {% endfor %}
-  {% else %}
-    {% for project in site.projects %}
-      {% include archive-single.html type="grid" post=project %}
-    {% endfor %}
-  {% endif %}
+  {% for project in sorted_projects %}
+    {% assign teaser_img = project.header.teaser | default: project.teaser %}
+    <div class="project-card">
+      {% if teaser_img %}
+        <div class="project-card-image">
+          <a href="{{ project.url | relative_url }}">
+            <img src="{{ teaser_img | relative_url }}" alt="{{ project.title }}">
+          </a>
+        </div>
+      {% endif %}
+      <div class="project-card-content">
+        <h2 class="project-card-title">
+          <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+        </h2>
+        {% if project.excerpt %}
+          <p class="project-card-excerpt">{{ project.excerpt | strip_html }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
 </div>
 
 <style>
 .projects-grid-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  max-width: 1100px;
+  gap: 2rem;
+  max-width: 1200px;
   margin: 2rem auto;
 }
 
-.projects-grid-container .archive__item-teaser {
-  max-height: 260px;
-  overflow: hidden;
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--background-color, #fff);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 8px;
+  overflow: hidden;
 }
 
-.projects-grid-container .archive__item-teaser img {
+.project-card-image img {
   width: 100%;
-  height: 260px;
+  height: 220px;
   object-fit: cover;
+  display: block;
+}
+
+.project-card-content {
+  padding: 1.25rem;
+}
+
+.project-card-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+}
+
+.project-card-excerpt {
+  font-size: 0.95rem;
+  margin: 0;
+  opacity: 0.85;
 }
 
 @media (max-width: 900px) {
