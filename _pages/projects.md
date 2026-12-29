@@ -1,15 +1,11 @@
 ---
 title: "Projects"
-layout: single
+layout: collection
 permalink: /projects/
-author_profile: false
+collection: projects
+entries_layout: grid
 classes: wide
+author_profile: false
 ---
 
-A collection of personal projects.
-
-<div class="entries-grid">
-  {% for project in site.projects %}
-    {% include archive-single.html type="grid" post=project %}
-  {% endfor %}
-</div>
+A collection of personal software, hardware, and engineering projects.
