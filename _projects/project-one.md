@@ -1,5 +1,6 @@
 ---
 title: "Project One Title"
+order: 6
 header:
   teaser: /images/IMG_6435.jpg
   overlay_image: /images/IMG_6435.jpg
