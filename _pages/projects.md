@@ -8,15 +8,19 @@ classes: wide
 
 A collection of personal software, hardware, and engineering projects.
 
-{% assign sorted_projects = site.projects | sort: "order" %}
-{% if sorted_projects.size == 0 %}
-  {% assign sorted_projects = site.projects %}
-{% endif %}
+{% assign projects_list = site.projects %}
+{% assign sorted_projects = projects_list | sort: "order" %}
 
 <div class="projects-grid-container">
-  {% for project in site.projects %}
-    {% include archive-single.html type="grid" post=project %}
-  {% endfor %}
+  {% if sorted_projects.size > 0 %}
+    {% for project in sorted_projects %}
+      {% include archive-single.html type="grid" post=project %}
+    {% endfor %}
+  {% else %}
+    {% for project in site.projects %}
+      {% include archive-single.html type="grid" post=project %}
+    {% endfor %}
+  {% endif %}
 </div>
 
 <style>
