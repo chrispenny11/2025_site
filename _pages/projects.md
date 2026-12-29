@@ -8,10 +8,13 @@ classes: wide
 
 A collection of personal software, hardware, and engineering projects.
 
-{% assign sorted_projects = site.projects | sort: 'order' %}
+{% assign sorted_projects = site.projects | sort: "order" %}
+{% if sorted_projects.size == 0 %}
+  {% assign sorted_projects = site.projects %}
+{% endif %}
 
 <div class="projects-grid-container">
-  {% for project in sorted_projects %}
+  {% for project in site.projects %}
     {% include archive-single.html type="grid" post=project %}
   {% endfor %}
 </div>
@@ -25,7 +28,6 @@ A collection of personal software, hardware, and engineering projects.
   margin: 2rem auto;
 }
 
-/* Enlarge project thumbnails */
 .projects-grid-container .archive__item-teaser {
   max-height: 260px;
   overflow: hidden;
@@ -38,7 +40,6 @@ A collection of personal software, hardware, and engineering projects.
   object-fit: cover;
 }
 
-/* Responsive adjustments for mobile/tablets */
 @media (max-width: 900px) {
   .projects-grid-container {
     grid-template-columns: repeat(2, 1fr);
