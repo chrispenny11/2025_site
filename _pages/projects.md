@@ -8,6 +8,8 @@ classes: wide
 
 A collection of personal software, hardware, and engineering projects.
 
+Foo. Bar.
+
 {% assign sorted_projects = site.projects | sort: "order" %}
 
 <div class="projects-grid-container">
